@@ -83,14 +83,14 @@ const $=s=>document.querySelector(s);
 const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const days=[
 ["1/6 三","抵達名古屋","Montblanc Hotel Raffine Nagoya Ekimae",["20:25 抵達，搭名鐵到名古屋站，約 22:00 入住","宵夜：手羽先（先查最後點餐時間）"]],
-["1/7 四","白川鄉與高山一日遊，高山離團","WAT 飯店&SPA 飛驒高山",["08:00 在 ミニストップ 名駅椿町店集合上車（KKday）","在高山下車，自由逛古町老街、高山陣屋","晚餐：飛驒牛，回旅館泡溫泉"]],
+["1/7 四","白川鄉與高山一日遊，高山離團","WAT 飯店&SPA 飛驒高山",["08:00 在 ミニストップ 名駅椿町店集合上車（Klook）","在高山下車，自由逛古町老街、高山陣屋","晚餐：飛驒牛，回旅館泡溫泉"]],
 ["1/8 五","新穗高纜車","WAT 飯店&SPA 飛驒高山",["搭濃飛巴士到新穗高（Klook 巴士＋纜車票）","冬季纜車山腳上行末班約 15:30，強風可能停駛","備案：飛驒之里、古町、陣屋","晚餐：高山拉麵、朴葉味噌或居酒屋"]],
 ["1/9 六","高山→名古屋","Comfort Inn Nagoya Sakae",["上午逛宮川朝市（約 7:00 開市）與古町老街","午餐：在高山吃或買站內便當帶上車","11:35 ひだ8号，14:04 到名古屋站","JR Takashimaya 買 Le Labo，再到榮區旅館寄放行李","下午到晚上逛榮區（Montbell 約 20:00 打烊）","晚餐：矢場とん味噌豬排，餐後去 PEANUTS Cafe"]],
 ["1/10 日","一日遊＋購物","Comfort Inn Nagoya Sakae",["Klook：犬山城、恵那峽、馬籠宿、妻籠宿","回榮區補買，商店約 20:00 打烊","晚餐：手羽先或味噌煮込みうどん"]],
 ["1/11 一","回程","",["約 9:15 離開榮區，搭名鐵到機場","10:45 前報到，13:15 起飛","退稅：托運行李前先完成海關確認","食品伴手禮在名古屋站或機場補買"]]
 ];
 const hotels=[["1/6 晚（1 晚）","Montblanc Hotel Raffine Nagoya Ekimae","名古屋站前"],["1/7–1/9（2 晚）","WAT 飯店&SPA 飛驒高山","高山"],["1/9–1/11（2 晚）","Comfort Inn Nagoya Sakae","榮區"]];
-const todo=["KKday：1/7 白川鄉與高山一日遊（確認可在高山離團、停團退費）","Klook：奧飛驒巴士＋新穗高纜車票（確認日期可改）","Klook：1/10 犬山城＆恵那峽＆馬籠宿＆妻籠宿一日遊","高山站窗口：訂 1/9 11:35 ひだ8号座位","詢問旅館：大行李能否宅配到 Comfort Inn Nagoya Sakae","詢問 WAT 飯店：寄放行李、溫泉、晚餐是否含餐","高山晚餐訂位（飛驒牛）","鰻魚飯、矢場とん訂位或查排隊時間"];
+const todo=["Klook：1/7 白川鄉與高山一日遊（確認可在高山離團、停團退費）","Klook：奧飛驒巴士＋新穗高纜車票（確認日期可改）","Klook：1/10 犬山城＆恵那峽＆馬籠宿＆妻籠宿一日遊","高山站窗口：訂 1/9 11:35 ひだ8号座位","詢問旅館：大行李能否宅配到 Comfort Inn Nagoya Sakae","詢問 WAT 飯店：寄放行李、溫泉、晚餐是否含餐","高山晚餐訂位（飛驒牛）","鰻魚飯、矢場とん訂位或查排隊時間"];
 const shop=[["Montblanc 以外：Montbell","榮，中日大樓 2 樓，10:00–20:00"],["Aesop 香水","榮，栄3-3-1 マルエイガレリア 1 樓"],["Le Labo 香水","JR Takashimaya Gate Tower Mall 2 樓（名古屋站）"],["Uniqlo、無印良品","榮區、名古屋站商圈"],["Human Made","店點待查"],["On／Hoka／ASICS／鬼塚虎（擇一）","店點待查"],["燕三條鍋具餐具","店點待查"],["茅乃舍高湯包","店點待查，食品放最後買"],["艾許奶油甜點","店點待查，保存期限短"],["蝦仙貝之里","店點待查，食品放最後買"],["PEANUTS Cafe","久屋大通 RAYARD，平日 11:00–22:00，週末 10:00–22:00，週末 12–16 點最擠"]];
 shop[0][0]="Montbell";
 function plan(){$("#plan").innerHTML=days.map((d,i)=>`<article class="day"><div class="stamp">${i+1}</div><h3>${d[1]}</h3><div class="when">${d[0]}</div>${d[2]?`<div class="stay">住：${d[2]}</div>`:""}<ul>${d[3].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")+`<p class="warn">雪天與強風會影響 1/7、1/8、1/10，出發前一晚再看天氣與停駛公告。</p>`}
