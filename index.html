@@ -67,7 +67,7 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);borde
 <body>
 <header>
 <h1>名古屋・高山 六日行程</h1>
-<p class="sub">2027/1/6–1/11，全家 3 人，虎航台中⇄名古屋</p>
+<p class="sub">2027/1/6–1/11，全家 3 人，虎航台中⇄名古屋　離線快照 2026/12/24</p>
 </header>
 <main>
 <section id="plan"></section>
@@ -102,8 +102,7 @@ function book(){const el=$("#book");checks(el,"nt_todo",todo,`<h2>住宿</h2>${h
 const taxHTML=`<div class="tax-refund"><h2>退稅手續費速查</h2><p class="note">% 以未稅金額當分母。機場領現會再加手續費約 1%。</p><h3>清單上的店家</h3><ul><li>Uniqlo：J-TaxRefund，1%</li><li>MUJI（無印良品）：J-TaxRefund，1.3%</li><li>Montbell：PIE VAT，約 2～3%（依分店）</li><li>藥妝（Matsukiyo 以外多數）：J-TaxRefund 0%</li></ul><h3>四大退稅公司</h3><div class="tw"><table><thead><tr><th>公司</th><th>店家</th><th>手續費</th></tr></thead><tbody><tr><td rowspan="5">J-TaxRefund<br><small>退現金，不要退 VISA</small></td><td>多慶屋、唐吉訶德、BicCamera、山田電機、SUNDRUG、鶴羽、札幌藥妝、大國藥妝</td><td>0%</td></tr><tr><td>松本清</td><td>0.33%</td></tr><tr><td>UNIQLO／GU、東武百貨</td><td>1%</td></tr><tr><td>無印良品</td><td>1.3%</td></tr><tr><td>ABC Mart、寶可夢中心、2nd Street</td><td>1.5%</td></tr><tr><td rowspan="3">Global Blue<br><small>退現金，建議退 JCB</small></td><td>SUGI 藥局</td><td>0%</td></tr><tr><td>JINS 1.6%／愛電王 EDION 定額 210 日圓</td><td>1.6%／210 日圓</td></tr><tr><td>友都八喜、東京車站一番街、主要百貨公司</td><td>2.3%</td></tr><tr><td rowspan="5">JPrefund<br><small>須註冊並登錄交易</small></td><td>3COINS、HANDS</td><td>0.5%</td></tr><tr><td>OK 超市、二木菓子店</td><td>0.4%</td></tr><tr><td>WORKMAN、駿河屋</td><td>1.5%</td></tr><tr><td>PARCO</td><td>1.7%</td></tr><tr><td>AEON</td><td>定額 1.5 美金</td></tr><tr><td rowspan="2">PIE VAT<br><small>無法領現金，僅能退信用卡</small></td><td>三井 Outlet Park／LaLaport、澀谷109</td><td>1.5%／1.55%</td></tr><tr><td>Montbell</td><td>約 2～3%（依分店）</td></tr></tbody></table></div></div>`;
 function shopTab(){checks($("#shop"),"nt_shop",shop,`<h2>購物清單</h2><p class="warn">打勾代表已買。退稅是先付含稅價，帶出境後辦理，化妝品與食品不能拆封。</p>`);$("#shop").insertAdjacentHTML("beforeend",taxHTML)}
 const cats=["餐飲","交通","購物","門票","住宿","其他"];
-let M=st.get("nt_money",{rate:0.21,items:[]});
-if(!st.get("nt_seed1",false)){M.items.push({id:1,day:"0",cat:"其他",amt:1767,cur:"TWD",note:"旅平險（每人 589，3 人）"},{id:2,day:"1",cat:"住宿",amt:5580,cur:"TWD",note:"WAT 飛驒高山 1/7、1/8 兩晚"});st.set("nt_money",M);st.set("nt_seed1",true)}
+let M=st.get('ntS_money',null)||{"items":[{"amt":1767,"cat":"其他","cur":"TWD","day":"0","id":1,"note":"旅平險（每人 589，3 人）"},{"amt":5580,"cat":"住宿","cur":"TWD","day":"1","id":2,"note":"WAT 飛驒高山 1/7、1/8 兩晚"}],"rate":0.21};
 const fmt=n=>Math.round(n).toLocaleString("en-US");
 function money(){
 const el=$("#money"),tw=i=>i.cur==="JPY"?i.amt*M.rate:i.amt;
@@ -133,10 +132,10 @@ function show(t){document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const seed=(k,a)=>{const o=st.get(k,{});return a.map((it,i)=>({t:Array.isArray(it)?it[0]:it,n:Array.isArray(it)?it[1]:'',done:!!o[i]}))};
-let P=st.get('nt_plan2',null)||days.map(d=>({d:d[0],t:d[1],s:d[2],i:d[3].slice()}));
-let T=st.get('nt_todo2',null)||seed('nt_todo',todo);
-let SH=st.get('nt_shop2',null)||seed('nt_shop',shop).filter(x=>!x.t.startsWith('branden'));
-const save=()=>{st.set('nt_plan2',P);st.set('nt_todo2',T);st.set('nt_shop2',SH)};
+let P=st.get('ntS_plan',null)||[{"d":"1/6 三","i":["20:25 抵達，搭名鐵到名古屋站，約 22:00 入住","🍴 晚餐：Washoku Sake En（名古屋 JR 中央雙塔店）或 世界の山ちゃん手羽先（先查最後點餐時間）"],"s":"Montblanc Hotel Raffine Nagoya Ekimae","t":"抵達名古屋"},{"d":"1/7 四","i":["08:00 在 ミニストップ 名駅椿町店集合上車（Klook）","🍴 午餐：白川鄉お食事処 いろり","🍴 小食（白川鄉）：布丁的家","在高山下車，自由逛古町老街、高山陣屋","🍴 小食（飛驒老街）：飛驒特牛壽司專賣店、高山布丁亭、五平餅、糰子","🍴 晚餐：擇一：朴葉味噌定食、壽喜燒 味之与平、Suzuya Restaurant、高山拉麵"],"s":"WAT 飯店&SPA 飛驒高山","t":"白川鄉與高山一日遊，高山離團"},{"d":"1/8 五","i":["🍴 早餐：飯店含早餐","搭濃飛巴士到新穗高（Klook 巴士＋纜車票）","冬季纜車山腳上行末班約 15:30，強風可能停駛","備案：飛驒之里、古町、陣屋","🍴 午餐：新穗高纜車站的餐廳","🍴 晚餐：高山味藏天國燒肉（16:00 到現場抽號碼預約）"],"s":"WAT 飯店&SPA 飛驒高山","t":"新穗高纜車"},{"d":"1/9 六","i":["🍴 早餐：飯店含早餐","上午逛宮川朝市（約 7:00 開市）與古町老街","🍴 咖啡：Coffee Don（コーヒー ドン）","🍴 午餐：在高山吃或買站內便當帶上車；或到名古屋後吃 山本屋總本家（Towers 店）、Maruya Honten（名駅三丁目，鰻魚飯）","11:35 ひだ8号，14:04 到名古屋站","🍴 小食：名古屋站 Échiré（艾許奶油）","JR 名古屋高島屋買 Le Labo，再到榮區旅館寄放行李","下午到晚上逛榮區（Montbell 約 20:00 打烊）","🍴 晚餐：擇一：松月（Central Park 店，天婦羅）、炭焼 うな富士（榮 HAERA 店）、熱田蓬萊軒（松坂屋店，週六最後點餐約 20:30）、Fumiya（錦）、しら河（鰻魚飯）","晚餐後可去 PEANUTS Cafe（週末白天人多，晚上較好）"],"s":"Comfort Inn Nagoya Sakae","t":"高山→名古屋"},{"d":"1/10 日","i":["🍴 早餐：Coffee House Kako","Klook：犬山城、恵那峽、馬籠宿、妻籠宿","🍴 午餐：犬山城－蕎麥正まつい 犬山店；名古屋－山本屋本店；或 拉麵 燈（tou）","回榮區補買，商店約 20:00 打烊","🍴 晚餐：名古屋味噌豬排 黑豚屋らむちぃ 或 矢場とん"],"s":"Comfort Inn Nagoya Sakae","t":"一日遊＋購物"},{"d":"1/11 一","i":["🍴 早餐：Konparu Sakae Nishi（炸蝦三明治）","約 9:15 離開榮區，搭名鐵到機場","10:45 前報到，13:15 起飛","退稅（第 1 航廈，現金）：出境前帶行李到 C、D 或 E、F 櫃檯前刷護照；綠燈直接走，紅燈要檢查行李","過海關後直接刷護照領現金退稅","過海關前先在 4 樓美食街吃飽，出境後只剩一間餐廳","蝦餅仙貝之里在第 1 航廈 4 樓，出境就買不到，要先買"],"s":"","t":"回程"}];
+let T=st.get('ntS_todo',null)||[{"done":false,"n":"","t":"Klook：1/7 白川鄉與高山一日遊（確認可在高山離團、停團退費）"},{"done":false,"n":"","t":"Klook：奧飛驒巴士＋新穗高纜車票（確認日期可改）"},{"done":false,"n":"","t":"Klook：1/10 犬山城＆恵那峽＆馬籠宿＆妻籠宿一日遊"},{"done":false,"n":"","t":"高山站窗口：訂 1/9 11:35 ひだ8号座位"},{"done":false,"n":"","t":"詢問 WAT 飯店：寄放行李、溫泉（已含早餐）"},{"done":false,"n":"","t":"1/8 16:00 到高山味藏天國燒肉現場抽號碼預約"},{"done":false,"n":"","t":"高山晚餐訂位（飛驒牛）"},{"done":false,"n":"","t":"鰻魚飯、矢場とん或蓬萊軒訂位或查排隊時間"}];
+let SH=st.get('ntS_shop',null)||[{"done":false,"n":"榮，中日大樓 2 樓，10:00–20:00","t":"Montbell"},{"done":false,"n":"榮，栄3-3-1 マルエイガレリア 1 樓","t":"Aesop 香水"},{"done":false,"n":"JR Takashimaya Gate Tower Mall 2 樓（名古屋站）","t":"Le Labo 香水"},{"done":false,"n":"榮區、名古屋站商圈","t":"Uniqlo、無印良品"},{"done":false,"n":"店點待查","t":"Human Made"},{"done":false,"n":"店點待查","t":"On／Hoka／ASICS／鬼塚虎（擇一）"},{"done":false,"n":"店點待查","t":"燕三條鍋具餐具"},{"done":false,"n":"店點待查，食品放最後買","t":"茅乃舍高湯包"},{"done":false,"n":"名古屋站 Échiré，保存期限短","t":"艾許奶油甜點"},{"done":false,"n":"第 1 航廈 4 樓（出境前買，出境後買不到）","t":"蝦仙貝之里"},{"done":false,"n":"久屋大通 RAYARD，平日 11:00–22:00，週末 10:00–22:00，週末 12–16 點最擠","t":"PEANUTS Cafe"},{"done":false,"n":"店點待查","t":"阿卡醬（Akachan）"},{"done":false,"n":"店點待查","t":"Coleman 後背包"},{"done":false,"n":"藥妝店逛的時候一起買","t":"Predia Repair Head Cleansing Sea Clay 海泥洗髮精"},{"done":false,"n":"店點待查","t":"Patagonia"},{"done":false,"n":"店點待查","t":"snow peak"}];
+const save=()=>{st.set('ntS_plan',P);st.set('ntS_todo',T);st.set('ntS_shop',SH)};
 function lst(el,arr,head,ph,redraw){
 el.innerHTML=head+(arr.length?arr.map((x,i)=>`<div class="row ${x.done?'done':''}"><input type="checkbox" data-i="${i}" ${x.done?'checked':''} aria-label="完成"><div style="flex:1"><span class="t">${esc(x.t)}</span>${x.n?`<div class="n">${esc(x.n)}</div>`:''}</div><button class="x" data-d="${i}" aria-label="刪除">×</button></div>`).join(''):'<p class="empty">目前沒有項目</p>')+`<form class="add"><input placeholder="${ph}" aria-label="${ph}"><button aria-label="新增">＋</button></form>`;
 el.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{arr[c.dataset.i].done=c.checked;save();redraw()});
@@ -147,7 +146,7 @@ el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{P[b.dataset.p].i.splic
 el.querySelectorAll('form.add').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;P[f.dataset.p].i.push(v);save();plan()})}
 function book(){lst($('#book'),T,`<h2>住宿</h2>${hotels.map(h=>`<div class="hotel"><b>${h[1]}</b><span>${h[0]}，${h[2]}</span></div>`).join('')}<h2>預約與確認清單</h2>`,'新增待辦或預約事項',book)}
 function shopTab(){const el=$('#shop');lst(el,SH,'<h2>購物清單</h2><p class="warn">打勾代表已買，可自行新增或刪除。退稅是先付含稅價，帶出境後辦理，化妝品與食品不能拆封。</p>','新增想買的品項',shopTab);el.insertAdjacentHTML('beforeend',taxHTML)}
-const KEY={plan:'nt_plan2',todo:'nt_todo2',shop:'nt_shop2',money:'nt_money'};
+const KEY={plan:'ntS_plan',todo:'ntS_todo',shop:'ntS_shop',money:'ntS_money'};
 const D={plan:P,todo:T,shop:SH,money:M};
 let mode='local',ready=false,DB=null;
 const sb=document.createElement('div');sb.className='warn';sb.style.textAlign='center';document.querySelector('header').appendChild(sb);
@@ -198,7 +197,7 @@ const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.type!=='checkbox'&&a
 renderAll()},()=>setSync('同步失敗，請確認已登入 Claude 並有權限')))}
 renderAll();setSync('連線中…');
 (async()=>{let db=null;try{db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){db=null}
-if(!db){ready=true;setSync('未登入或無法連線：資料只存在這支手機，不會同步');return}
+if(!db){ready=true;setSync('離線快照版（2026/12/24 內容）：資料只存在這個檔案，不會同步');return}
 DB=db;mode='cloud';subscribe()})();
 </script>
 </body>
