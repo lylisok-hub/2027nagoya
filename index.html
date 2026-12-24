@@ -91,7 +91,7 @@ const days=[
 ["1/10 日","一日遊＋購物","Comfort Inn Nagoya Sakae",["Klook：犬山城、恵那峽、馬籠宿、妻籠宿","回榮區補買，商店約 20:00 打烊","晚餐：手羽先或味噌煮込みうどん"]],
 ["1/11 一","回程","",["約 9:15 離開榮區，搭名鐵到機場","10:45 前報到，13:15 起飛","退稅：托運行李前先完成海關確認","食品伴手禮在名古屋站或機場補買"]]
 ];
-const hotels=[["1/6 晚（1 晚）","Montblanc Hotel Raffine Nagoya Ekimae","名古屋站前"],["1/7–1/9（2 晚）","WAT 飯店&SPA 飛驒高山","高山"],["1/9–1/11（2 晚）","Comfort Inn Nagoya Sakae","榮區"]];
+const hotels=[["1/6 晚（1 晚）","Montblanc Hotel Raffine Nagoya Ekimae","名古屋站前，不含早餐"],["1/7–1/9（2 晚）","WAT 飯店&SPA 飛驒高山（飛驒高山瓦特飯店及 Spa）","高山，含早餐"],["1/9–1/11（2 晚）","Comfort Inn Nagoya Sakae","榮區，不含早餐"]];
 const todo=["Klook：1/7 白川鄉與高山一日遊（確認可在高山離團、停團退費）","Klook：奧飛驒巴士＋新穗高纜車票（確認日期可改）","Klook：1/10 犬山城＆恵那峽＆馬籠宿＆妻籠宿一日遊","高山站窗口：訂 1/9 11:35 ひだ8号座位","詢問旅館：大行李能否宅配到 Comfort Inn Nagoya Sakae","詢問 WAT 飯店：寄放行李、溫泉、晚餐是否含餐","高山晚餐訂位（飛驒牛）","鰻魚飯、矢場とん訂位或查排隊時間"];
 const shop=[["Montblanc 以外：Montbell","榮，中日大樓 2 樓，10:00–20:00"],["Aesop 香水","榮，栄3-3-1 マルエイガレリア 1 樓"],["Le Labo 香水","JR Takashimaya Gate Tower Mall 2 樓（名古屋站）"],["Uniqlo、無印良品","榮區、名古屋站商圈"],["Human Made","店點待查"],["On／Hoka／ASICS／鬼塚虎（擇一）","店點待查"],["燕三條鍋具餐具","店點待查"],["茅乃舍高湯包","店點待查，食品放最後買"],["艾許奶油甜點","店點待查，保存期限短"],["蝦仙貝之里","店點待查，食品放最後買"],["PEANUTS Cafe","久屋大通 RAYARD，平日 11:00–22:00，週末 10:00–22:00，週末 12–16 點最擠"],["阿卡醬（Akachan）","店點待查"],["Coleman 後背包","店點待查"],["branden 側背包","店點待查"],["Predia Repair Head Cleansing Sea Clay 海泥洗髮精","藥妝店逛的時候一起買"],["Patagonia","店點待查"]];
 shop[0][0]="Montbell";
@@ -163,7 +163,7 @@ function plan(){const el=$('#plan'),P=D.plan;el.innerHTML=P.map((d,i)=>`<article
 el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(!ok())return;P[b.dataset.p].i.splice(b.dataset.j,1);persist('plan');plan()});
 el.querySelectorAll('form.add').forEach(f=>f.onsubmit=e=>{e.preventDefault();if(!ok())return;const v=f.querySelector('input').value.trim();if(!v)return;P[f.dataset.p].i.push(v);persist('plan');plan()})}
 function book(){lst($('#book'),D.todo,`<h2>住宿</h2>${hotels.map(h=>`<div class='hotel'><b>${h[1]}</b><span>${h[0]}，${h[2]}</span></div>`).join('')}<h2>預約與確認清單</h2>`,'新增待辦或預約事項','todo')}
-function shopTab(){const el=$('#shop');lst(el,D.shop,`<h2>購物清單</h2><p class='warn'>打勾代表已買，可自行新增或刪除。退稅是先付含稅價，帶出境後辦理，化妝品與食品不能拆封。</p>`,'新增想買的品項','shop');el.insertAdjacentHTML('beforeend',taxHTML)}
+function shopTab(){const el=$('#shop');lst(el,D.shop,`<h2>購物清單</h2><p class='warn'>打勾代表已買，可自行新增或刪除。退稅是先付含稅價，帶出境後辦理，化妝品與食品不能拆封。</p>`,'新增想買的品項','shop');el.insertAdjacentHTML('beforeend',refundHTML+taxHTML)}
 function money(){const M=D.money,el=$('#money'),tw=i=>i.cur==='JPY'?i.amt*M.rate:i.amt;
 const total=M.items.reduce((s,i)=>s+tw(i),0),by={};M.items.forEach(i=>by[i.cat]=(by[i.cat]||0)+tw(i));const top=Math.max(1,...Object.values(by));
 el.innerHTML=`<h2>記帳</h2><div class='tot'><div class='s'>目前總花費</div><div class='big'>NT$ ${fmt(total)}</div><div class='s'>約 ¥ ${fmt(M.rate?total/M.rate:0)}，共 ${M.items.length} 筆</div></div>
@@ -183,6 +183,7 @@ $('#f').onsubmit=e=>{e.preventDefault();if(!ok())return;const a=parseFloat($('#a
 $('#r').onchange=e=>{if(!ok())return;const v=parseFloat(e.target.value);if(v>0){M.rate=v;persist('money');money()}};
 el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!ok())return;M.items=M.items.filter(i=>String(i.id)!==b.dataset.x);persist('money');money()});
 const c=$('#clr');if(c)c.onclick=()=>{if(!ok())return;if(c.dataset.s){M.items=[];persist('money');money()}else{c.dataset.s=1;c.textContent='再按一次確認清除'}}}
+const refundHTML=`<div class='tax-refund'><h2>名古屋機場第 1 航廈：現金退稅二步驟</h2><ol><li>出境前帶行李到 C、D 或 E、F 櫃檯前刷護照。閃綠燈：OK，直接走；閃紅燈：工作人員會來檢查行李。</li><li>出境後一過海關，直接刷護照領現金退稅。</li></ol><p class='note'>補充：1. 過海關前請先在航廈 4 樓的美食街餐廳吃飽，出境後裡面只有一間餐廳。2. 務必記住：蝦餅仙貝之里在第 1 航廈 4 樓，出境就買不到了。</p></div>`;
 const renderAll=()=>{plan();book();shopTab();money()};
 function subscribe(){let n=0;const seen={};const t=setTimeout(()=>{if(!ready){ready=true;setSync('連線較慢，先顯示目前內容')}},10000);
 ['plan','todo','shop','money'].forEach(k=>DB.doc('state/'+k).onSnapshot(s=>{
