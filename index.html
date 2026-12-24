@@ -3,133 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>名古屋・高山 六日行程</title>
-<meta name="claude:search" content="名古屋、高山、白川鄉的 6 天 5 夜家庭旅行手冊（2027/1/6–1/11）。可查看逐日行程、住宿與預約清單、購物清單，並用內建記帳功能記錄日圓與台幣花費。也可稱為旅遊行程網站、旅費記帳本。">
+<title>名古屋・高山 家人行程</title>
+<meta name="claude:search" content="名古屋、高山、白川鄉 6 天 5 夜家庭旅行的唯讀行程表（2027/1/6–1/11），列出每天的集合時間、交通、住宿與餐食，適合家人在手機上快速查看。也可稱為旅遊行程單、行程手冊。">
 <style>
-:root{--bg:#f4f5f2;--card:#fff;--ink:#1d2733;--sub:#5d6873;--line:#d9ddd8;--ind:#2f4b7c;--ind-t:#e5ebf5;--stamp:#c0392b;--ok:#2e7d52;
+:root{--bg:#f4f5f2;--card:#fff;--ink:#1d2733;--sub:#5d6873;--line:#d9ddd8;--ind:#2f4b7c;--stamp:#c0392b;--hi:#fff4d6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--card:#1b232c;--ink:#e8ecef;--sub:#9aa6b1;--line:#2d3844;--ind:#8fb0e6;--ind-t:#243247;--stamp:#ef7a6c;--ok:#6fcf97;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12171d;--card:#1b232c;--ink:#e8ecef;--sub:#9aa6b1;--line:#2d3844;--ind:#8fb0e6;--ind-t:#243247;--stamp:#ef7a6c;--ok:#6fcf97;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--card:#1b232c;--ink:#e8ecef;--sub:#9aa6b1;--line:#2d3844;--ind:#8fb0e6;--stamp:#ef7a6c;--hi:#3a3220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12171d;--card:#1b232c;--ink:#e8ecef;--sub:#9aa6b1;--line:#2d3844;--ind:#8fb0e6;--stamp:#ef7a6c;--hi:#3a3220;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:84px}
-main{max-width:640px;margin:0 auto;padding:0 16px}
-header{padding:28px 16px 8px;max-width:640px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:32px}
+main,header{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
 h1{font:700 28px/1.3 "Noto Serif TC","Songti TC",serif;margin:0 0 4px}
-.sub{color:var(--sub);font-size:14px;margin:0}
+.sub{color:var(--sub);font-size:15px;margin:0}
 h2{font:700 20px/1.4 "Noto Serif TC","Songti TC",serif;margin:24px 0 10px}
-section[hidden]{display:none}
-.day{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px 62px;margin:0 0 12px}
-.day .stamp{position:absolute;left:14px;top:14px;width:36px;height:36px;border:2px solid var(--stamp);color:var(--stamp);border-radius:4px;display:grid;place-items:center;font:700 15px/1 "Noto Serif TC",serif}
-.day h3{margin:0;font-size:17px}
-.day .when{color:var(--sub);font-size:13px}
-.day .stay{font-size:13px;color:var(--ind);margin:2px 0 6px}
+.key{background:var(--hi);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.key ul{margin:0;padding-left:18px}
+.day{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px 64px;margin:0 0 12px}
+.stamp{position:absolute;left:14px;top:14px;width:38px;height:38px;border:2px solid var(--stamp);color:var(--stamp);border-radius:4px;display:grid;place-items:center;font:700 16px/1 "Noto Serif TC",serif}
+.day h3{margin:0;font-size:18px}
+.when{color:var(--sub);font-size:14px}
+.stay{font-size:14px;color:var(--ind);margin:2px 0 6px}
 .day ul{margin:6px 0 0;padding-left:18px}
-.day li{margin:3px 0}
-.row{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 8px}
-.row input{margin-top:5px;width:18px;height:18px;accent-color:var(--ind)}
-.row .n{color:var(--sub);font-size:13px}
-.row.done span.t{text-decoration:line-through;color:var(--sub)}
-.hotel{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ind);border-radius:8px;padding:10px 12px;margin:0 0 8px}
-.hotel b{display:block}
-.hotel span{color:var(--sub);font-size:13px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;border:0;background:none;color:var(--sub);padding:12px 4px;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;min-height:48px}
-nav button[aria-selected="true"]{color:var(--ind);box-shadow:inset 0 3px 0 var(--ind)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
-.tot{background:var(--ind);color:#fff;border-radius:10px;padding:16px;margin:12px 0}
-:root[data-theme="dark"] .tot,.tot{color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tot{background:#31507f}}
-.tot .big{font:700 30px/1.2 "Noto Serif TC",serif}
-.tot .s{font-size:14px;opacity:.9}
-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
-form .w{grid-column:1/-1}
-label{font-size:13px;color:var(--sub);display:block}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:42px}
-.btn{grid-column:1/-1;background:var(--ind);color:#fff;border:0;border-radius:8px;padding:11px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
-:root[data-theme="dark"] .btn{color:#10151b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10151b}}
-.ghost{background:none;border:1px solid var(--line);color:var(--sub);border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
-.cat{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
-.bar{height:6px;background:var(--ind-t);border-radius:3px;margin:2px 0 6px}
-.bar i{display:block;height:100%;background:var(--ind);border-radius:3px}
-.item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:0 0 8px}
-.item .a{font-weight:700;white-space:nowrap;text-align:right}
-.item small{color:var(--sub);display:block}
-.empty{color:var(--sub);text-align:center;padding:18px 0}
-.warn{font-size:13px;color:var(--sub);margin:8px 0}
-.tax-refund h3{font-size:16px;margin:16px 0 6px}.tax-refund .note{color:var(--sub);font-size:14px;margin:0 0 6px}.tax-refund ul{padding-left:18px;margin:6px 0}.tw{overflow-x:auto}.tax-refund table{width:100%;min-width:440px;border-collapse:collapse;font-size:14px;background:var(--card)}.tax-refund th,.tax-refund td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}.tax-refund th{background:var(--ind-t)}.tax-refund small{color:var(--sub)}
-@media (prefers-reduced-motion:no-preference){nav button{transition:color .15s}}
+.day li{margin:4px 0}
+.tip{font-size:15px;color:var(--sub);margin-top:16px}
 </style>
 </head>
 <body>
 <header>
-<h1>名古屋・高山 六日行程</h1>
-<p class="sub">2027/1/6–1/11，全家 3 人，虎航台中⇄名古屋</p>
+<h1>名古屋・高山 家人行程</h1>
+<p class="sub">2027/1/6–1/11，6 天 5 夜</p>
 </header>
 <main>
-<section id="plan"></section>
-<section id="book" hidden></section>
-<section id="shop" hidden></section>
-<section id="money" hidden></section>
+<h2>重要時間</h2>
+<div class="key"><ul>
+<li>1/7 早上 08:00，在 ミニストップ 名駅椿町店集合上車</li>
+<li>1/9 11:35 在高山搭ひだ8号，14:04 到名古屋站</li>
+<li>1/11 約 09:15 離開旅館，13:15 班機起飛</li>
+</ul></div>
+
+<h2>逐日行程</h2>
+<article class="day"><div class="stamp">1</div><h3>抵達名古屋</h3><div class="when">1/6 週三</div><div class="stay">住：Montblanc Hotel Raffine Nagoya Ekimae</div><ul><li>20:25 抵達，搭名鐵到名古屋站，約 22:00 入住</li><li>宵夜：手羽先或旅館附近簡單吃</li></ul></article>
+
+<article class="day"><div class="stamp">2</div><h3>白川鄉與高山一日遊</h3><div class="when">1/7 週四</div><div class="stay">住：WAT 飯店&amp;SPA 飛驒高山</div><ul><li>08:00 在 ミニストップ 名駅椿町店集合上車（Klook）</li><li>白川鄉合掌村，之後前往高山</li><li>在高山下車，自由逛古町老街、高山陣屋</li><li>晚餐：飛驒牛，回旅館泡溫泉</li></ul></article>
+
+<article class="day"><div class="stamp">3</div><h3>新穗高纜車</h3><div class="when">1/8 週五</div><div class="stay">住：WAT 飯店&amp;SPA 飛驒高山</div><ul><li>搭濃飛巴士到新穗高，搭纜車看北阿爾卑斯雪景</li><li>強風會停駛，備案：飛驒之里、古町老街、高山陣屋</li><li>晚餐：高山拉麵、朴葉味噌或居酒屋</li></ul></article>
+
+<article class="day"><div class="stamp">4</div><h3>高山回名古屋</h3><div class="when">1/9 週六</div><div class="stay">住：Comfort Inn Nagoya Sakae</div><ul><li>上午逛宮川朝市與古町老街</li><li>午餐在高山吃，或買站內便當帶上車</li><li>11:35 搭ひだ8号，14:04 到名古屋站</li><li>到榮區旅館寄放行李，下午到晚上自由逛街</li><li>晚餐：矢場とん味噌豬排</li></ul></article>
+
+<article class="day"><div class="stamp">5</div><h3>一日遊</h3><div class="when">1/10 週日</div><div class="stay">住：Comfort Inn Nagoya Sakae</div><ul><li>Klook：犬山城、恵那峽、馬籠宿、妻籠宿</li><li>回榮區自由逛街</li><li>晚餐：手羽先或味噌煮込みうどん</li></ul></article>
+
+<article class="day"><div class="stamp">6</div><h3>回程</h3><div class="when">1/11 週一</div><ul><li>約 09:15 離開旅館，搭名鐵到中部機場</li><li>10:45 前報到，13:15 起飛</li></ul></article>
+
+<p class="tip">1/7、1/8、1/10 受下雪或強風影響較大，請穿防滑鞋，帶暖暖包、手套與帽子。</p>
 </main>
-<nav role="tablist" aria-label="頁面">
-<button role="tab" data-t="plan" aria-selected="true">行程</button>
-<button role="tab" data-t="book" aria-selected="false">住宿預約</button>
-<button role="tab" data-t="shop" aria-selected="false">購物</button>
-<button role="tab" data-t="money" aria-selected="false">記帳</button>
-</nav>
-<script>
-const $=s=>document.querySelector(s);
-const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const days=[
-["1/6 三","抵達名古屋","Montblanc Hotel Raffine Nagoya Ekimae",["20:25 抵達，搭名鐵到名古屋站，約 22:00 入住","宵夜：手羽先（先查最後點餐時間）"]],
-["1/7 四","白川鄉與高山一日遊，高山離團","WAT 飯店&SPA 飛驒高山",["08:00 在 ミニストップ 名駅椿町店集合上車（Klook）","在高山下車，自由逛古町老街、高山陣屋","晚餐：飛驒牛，回旅館泡溫泉"]],
-["1/8 五","新穗高纜車","WAT 飯店&SPA 飛驒高山",["搭濃飛巴士到新穗高（Klook 巴士＋纜車票）","冬季纜車山腳上行末班約 15:30，強風可能停駛","備案：飛驒之里、古町、陣屋","晚餐：高山拉麵、朴葉味噌或居酒屋"]],
-["1/9 六","高山→名古屋","Comfort Inn Nagoya Sakae",["上午逛宮川朝市（約 7:00 開市）與古町老街","午餐：在高山吃或買站內便當帶上車","11:35 ひだ8号，14:04 到名古屋站","JR Takashimaya 買 Le Labo，再到榮區旅館寄放行李","下午到晚上逛榮區（Montbell 約 20:00 打烊）","晚餐：矢場とん味噌豬排，餐後去 PEANUTS Cafe"]],
-["1/10 日","一日遊＋購物","Comfort Inn Nagoya Sakae",["Klook：犬山城、恵那峽、馬籠宿、妻籠宿","回榮區補買，商店約 20:00 打烊","晚餐：手羽先或味噌煮込みうどん"]],
-["1/11 一","回程","",["約 9:15 離開榮區，搭名鐵到機場","10:45 前報到，13:15 起飛","退稅：托運行李前先完成海關確認","食品伴手禮在名古屋站或機場補買"]]
-];
-const hotels=[["1/6 晚（1 晚）","Montblanc Hotel Raffine Nagoya Ekimae","名古屋站前"],["1/7–1/9（2 晚）","WAT 飯店&SPA 飛驒高山","高山"],["1/9–1/11（2 晚）","Comfort Inn Nagoya Sakae","榮區"]];
-const todo=["Klook：1/7 白川鄉與高山一日遊（確認可在高山離團、停團退費）","Klook：奧飛驒巴士＋新穗高纜車票（確認日期可改）","Klook：1/10 犬山城＆恵那峽＆馬籠宿＆妻籠宿一日遊","高山站窗口：訂 1/9 11:35 ひだ8号座位","詢問旅館：大行李能否宅配到 Comfort Inn Nagoya Sakae","詢問 WAT 飯店：寄放行李、溫泉、晚餐是否含餐","高山晚餐訂位（飛驒牛）","鰻魚飯、矢場とん訂位或查排隊時間"];
-const shop=[["Montblanc 以外：Montbell","榮，中日大樓 2 樓，10:00–20:00"],["Aesop 香水","榮，栄3-3-1 マルエイガレリア 1 樓"],["Le Labo 香水","JR Takashimaya Gate Tower Mall 2 樓（名古屋站）"],["Uniqlo、無印良品","榮區、名古屋站商圈"],["Human Made","店點待查"],["On／Hoka／ASICS／鬼塚虎（擇一）","店點待查"],["燕三條鍋具餐具","店點待查"],["茅乃舍高湯包","店點待查，食品放最後買"],["艾許奶油甜點","店點待查，保存期限短"],["蝦仙貝之里","店點待查，食品放最後買"],["PEANUTS Cafe","久屋大通 RAYARD，平日 11:00–22:00，週末 10:00–22:00，週末 12–16 點最擠"]];
-shop[0][0]="Montbell";
-function plan(){$("#plan").innerHTML=days.map((d,i)=>`<article class="day"><div class="stamp">${i+1}</div><h3>${d[1]}</h3><div class="when">${d[0]}</div>${d[2]?`<div class="stay">住：${d[2]}</div>`:""}<ul>${d[3].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")+`<p class="warn">雪天與強風會影響 1/7、1/8、1/10，出發前一晚再看天氣與停駛公告。</p>`}
-function checks(el,key,items,head){const s=st.get(key,{});el.innerHTML=head+items.map((it,i)=>{const t=Array.isArray(it)?it[0]:it,n=Array.isArray(it)?it[1]:"";return `<label class="row ${s[i]?"done":""}"><input type="checkbox" data-i="${i}" ${s[i]?"checked":""}><div><span class="t">${t}</span>${n?`<div class="n">${n}</div>`:""}</div></label>`}).join("");el.querySelectorAll("input").forEach(c=>c.onchange=()=>{s[c.dataset.i]=c.checked;st.set(key,s);c.closest(".row").classList.toggle("done",c.checked)})}
-function book(){const el=$("#book");checks(el,"nt_todo",todo,`<h2>住宿</h2>${hotels.map(h=>`<div class="hotel"><b>${h[1]}</b><span>${h[0]}，${h[2]}</span></div>`).join("")}<h2>預約與確認清單</h2>`)}
-const taxHTML=`<div class="tax-refund"><h2>退稅手續費速查</h2><p class="note">% 以未稅金額當分母。機場領現會再加手續費約 1%。</p><h3>清單上的店家</h3><ul><li>Uniqlo：J-TaxRefund，1%</li><li>MUJI（無印良品）：J-TaxRefund，1.3%</li><li>Montbell：PIE VAT，約 2～3%（依分店）</li><li>藥妝（Matsukiyo 以外多數）：J-TaxRefund 0%</li></ul><h3>四大退稅公司</h3><div class="tw"><table><thead><tr><th>公司</th><th>店家</th><th>手續費</th></tr></thead><tbody><tr><td rowspan="5">J-TaxRefund<br><small>退現金，不要退 VISA</small></td><td>多慶屋、唐吉訶德、BicCamera、山田電機、SUNDRUG、鶴羽、札幌藥妝、大國藥妝</td><td>0%</td></tr><tr><td>松本清</td><td>0.33%</td></tr><tr><td>UNIQLO／GU、東武百貨</td><td>1%</td></tr><tr><td>無印良品</td><td>1.3%</td></tr><tr><td>ABC Mart、寶可夢中心、2nd Street</td><td>1.5%</td></tr><tr><td rowspan="3">Global Blue<br><small>退現金，建議退 JCB</small></td><td>SUGI 藥局</td><td>0%</td></tr><tr><td>JINS 1.6%／愛電王 EDION 定額 210 日圓</td><td>1.6%／210 日圓</td></tr><tr><td>友都八喜、東京車站一番街、主要百貨公司</td><td>2.3%</td></tr><tr><td rowspan="5">JPrefund<br><small>須註冊並登錄交易</small></td><td>3COINS、HANDS</td><td>0.5%</td></tr><tr><td>OK 超市、二木菓子店</td><td>0.4%</td></tr><tr><td>WORKMAN、駿河屋</td><td>1.5%</td></tr><tr><td>PARCO</td><td>1.7%</td></tr><tr><td>AEON</td><td>定額 1.5 美金</td></tr><tr><td rowspan="2">PIE VAT<br><small>無法領現金，僅能退信用卡</small></td><td>三井 Outlet Park／LaLaport、澀谷109</td><td>1.5%／1.55%</td></tr><tr><td>Montbell</td><td>約 2～3%（依分店）</td></tr></tbody></table></div></div>`;
-function shopTab(){checks($("#shop"),"nt_shop",shop,`<h2>購物清單</h2><p class="warn">打勾代表已買。退稅是先付含稅價，帶出境後辦理，化妝品與食品不能拆封。</p>`);$("#shop").insertAdjacentHTML("beforeend",taxHTML)}
-const cats=["餐飲","交通","購物","門票","住宿","其他"];
-let M=st.get("nt_money",{rate:0.21,items:[]});
-if(!st.get("nt_seed1",false)){M.items.push({id:1,day:"0",cat:"其他",amt:1767,cur:"TWD",note:"旅平險（每人 589，3 人）"},{id:2,day:"1",cat:"住宿",amt:5580,cur:"TWD",note:"WAT 飛驒高山 1/7、1/8 兩晚"});st.set("nt_money",M);st.set("nt_seed1",true)}
-const fmt=n=>Math.round(n).toLocaleString("en-US");
-function money(){
-const el=$("#money"),tw=i=>i.cur==="JPY"?i.amt*M.rate:i.amt;
-const total=M.items.reduce((s,i)=>s+tw(i),0),by={};
-M.items.forEach(i=>by[i.cat]=(by[i.cat]||0)+tw(i));
-const top=Math.max(1,...Object.values(by));
-el.innerHTML=`<h2>記帳</h2>
-<div class="tot"><div class="s">目前總花費</div><div class="big">NT$ ${fmt(total)}</div><div class="s">約 ¥ ${fmt(M.rate?total/M.rate:0)}，共 ${M.items.length} 筆</div></div>
-<form id="f">
-<div><label for="d">日期</label><select id="d">${days.map((d,i)=>`<option value="${i}">Day ${i+1}　${d[0]}</option>`).join("")}</select></div>
-<div><label for="c">類別</label><select id="c">${cats.map(c=>`<option>${c}</option>`).join("")}</select></div>
-<div><label for="a">金額</label><input id="a" type="number" inputmode="decimal" min="0" step="any" required></div>
-<div><label for="u">幣別</label><select id="u"><option>JPY</option><option>TWD</option></select></div>
-<div class="w"><label for="n">備註</label><input id="n" type="text" placeholder="例如：矢場とん晚餐"></div>
-<button class="btn" type="submit">新增一筆</button>
-</form>
-<div style="margin:12px 0"><label for="r">匯率（1 日圓 = 幾元台幣）</label><input id="r" type="number" inputmode="decimal" step="0.001" min="0" value="${M.rate}"></div>
-<h2>各類別</h2>${Object.keys(by).length?Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="cat"><span>${k}</span><span>NT$ ${fmt(v)}</span></div><div class="bar"><i style="width:${v/top*100}%"></i></div>`).join(""):`<p class="empty">還沒有記錄，先新增第一筆。</p>`}
-<h2>明細</h2>${M.items.length?M.items.slice().reverse().map(i=>`<div class="item"><div>${i.cat}　<small>Day ${+i.day+1}　${i.note||""}</small></div><div class="a">${i.cur==="JPY"?"¥":"NT$"} ${fmt(i.amt)}<small>${i.cur==="JPY"?"約 NT$ "+fmt(i.amt*M.rate):""}</small><button class="ghost" data-x="${i.id}">刪除</button></div></div>`).join("")+`<p style="text-align:center"><button class="ghost" id="clr">清除全部記錄</button></p>`:`<p class="empty">明細會顯示在這裡。</p>`}
-<p class="warn">記錄只存在這台裝置的瀏覽器裡，換手機或清除瀏覽資料就看不到。</p>`;
-$("#f").onsubmit=e=>{e.preventDefault();const a=parseFloat($("#a").value);if(!(a>0))return;M.items.push({id:Date.now(),day:$("#d").value,cat:$("#c").value,amt:a,cur:$("#u").value,note:$("#n").value.trim()});st.set("nt_money",M);money()};
-$("#r").onchange=e=>{const v=parseFloat(e.target.value);if(v>0){M.rate=v;st.set("nt_money",M);money()}};
-el.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{M.items=M.items.filter(i=>String(i.id)!==b.dataset.x);st.set("nt_money",M);money()});
-const c=$("#clr");if(c)c.onclick=()=>{if(c.dataset.s){M.items=[];st.set("nt_money",M);money()}else{c.dataset.s=1;c.textContent="再按一次確認清除"}};
-}
-function show(t){document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==t);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));window.scrollTo(0,0)}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
-plan();book();shopTab();money();
-</script>
 </body>
 </html>
